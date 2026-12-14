@@ -1,0 +1,29 @@
+Fecha de verificación: 2026-12-14 (Perú)
+Runtime: v24.24.0
+Comando: npm test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node scripts/build.mjs && node --test tests/*.test.mjs
+
+✔ Catálogo, variantes, cotización, descuentos, aprobación y consultas por rol (82.634495ms)
+▶ Recorrido para la hackatón, persistencia y permisos del servidor
+  ✔ Las cuatro cuentas reciben su área y opciones, y el Operario obtiene trazabilidad (28.327408ms)
+  ✔ Reporte obligatorio, persistencia tras reinicio, corrección y propiedad (9.054503ms)
+  ✔ Supervisor revisa y cierra con nota, sin sobrescribir una versión anterior (7.045094ms)
+  ✔ Producción valida rango, área y concurrencia, y activa Corte sin saltar etapas (9.593593ms)
+  ✔ Planeamiento actualiza fecha con motivo y recupera el historial al volver a ingresar (10.159974ms)
+  ✔ Bandeja de producción y pedidos comerciales separados (10.093394ms)
+  ✔ Accesos directos, consultas sin datos y cierre de las tres sesiones (4.969926ms)
+✔ Recorrido para la hackatón, persistencia y permisos del servidor (92.167887ms)
+✔ Flujo integrado de piso: pedido, asignación, tiempos, registros, validación y permisos (88.261579ms)
+✔ Perfiles internos crean incidencias; Cliente restringido y revisión por Supervisión (48.666944ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.916091

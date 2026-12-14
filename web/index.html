@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F1EB">
+  <meta name="description" content="Prototipo para consultar procedimientos, pedidos e incidencias de producción textil.">
+  <title>Textil del Valle · Asistente operativo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h6"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="m12 22-8.5-4.8V7L12 2l8.5 5v10.2zM3.5 7l8.5 5 8.5-5m-8.5 5v10m-4.2-17.5 8.4 5"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m0-16a3 3 0 0 1 0 6m3 4a4 4 0 0 1 2 4v2"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.2A9 9 0 1 1 10.8 3.1a7 7 0 0 0 10.1 10.1Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 3-5 3-2 5 4 2 2-2v10h10V11l2 2 4-2-2-5-5-3a4 4 0 0 1-8 0Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h5l2-6 4 12 2-6h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-spool" viewBox="0 0 24 24"><ellipse cx="12" cy="4" rx="5" ry="2"/><path d="m7 4-2 15a7 3 0 0 0 14 0L17 4M7 8l10 3M6 12l12 3M5 16l13 3"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18M7 3v18M12 3v18M17 3v18"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 12m0-16L8 16"/></symbol><symbol id="i-needle" viewBox="0 0 24 24"><path d="M5 20 17 4a3 3 0 0 1 4 4L5 20Zm12-13 1-1M4 22l1-2m13-7c2 1 4 1 4-1"/></symbol><symbol id="i-sew" viewBox="0 0 24 24"><path d="M3 20h18v-4h-3V5H9v5h4v6H6v-4H4v4H3zm11-11h4m-2-4V2"/></symbol><symbol id="i-wash" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6h2m3 0h5"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5h12v12H2zm12 4h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-paint" viewBox="0 0 24 24"><path d="M4 4h12v5H4zm12 2h4v6h-7v8h-3v-8h3"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-shirt-polo" viewBox="0 0 24 24"><path d="m8 3-5 3-2 5 4 2 2-2v10h10V11l2 2 4-2-2-5-5-3z"/><path d="m8 3 4 7 4-7m-4 7v3" fill="none"/></symbol><symbol id="i-shirt-v" viewBox="0 0 24 24"><path d="m8 3-5 3-2 5 4 2 2-2v10h10V11l2 2 4-2-2-5-5-3-4 5z"/></symbol><symbol id="i-enter" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10 6.2a10 10 0 0 1 2-.2c6.3 0 10 6 10 6a16 16 0 0 1-3.6 3.8M6.2 7.9A15 15 0 0 0 2 12s3.7 6 10 6c1.3 0 2.5-.25 3.5-.66"/></symbol><symbol id="i-hardhat" viewBox="0 0 24 24"><path d="M3 13h18v3H3zm2 0v-2a7 7 0 0 1 5-6.7M19 13v-2a7 7 0 0 0-5-6.7M10 9V3h4v6m4 7a6 6 0 0 1-12 0m-.5 3A6 6 0 0 0 2 22m16.5-3a6 6 0 0 1 3.5 3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h.1m4.9 0h.1m4.9 0h.1M7 17h.1m4.9 0h.1m4.9 0h.1"/></symbol><symbol id="i-supervisor" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4m5 0 1-1 2 1v1l2 1v2l-2 1v1l-2 1-1-1-2-1v-2l2-1z"/><circle cx="17.5" cy="17" r="1"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7a9 9 0 0 0-15-2L2 9m0-6v6h6M4 17a9 9 0 0 0 15 2l3-4m0 6v-6h-6"/></symbol><symbol id="i-exchange" viewBox="0 0 24 24"><path d="M4 7h15m-5-5 5 5-5 5m6 5H5m5-5-5 5 5 5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5h10v16M15 10h4v11M8 8h4m-4 4h4m-4 4h4"/></symbol></svg>
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title" hidden>
+    <div class="login-brand">
+      <div class="login-wordmark" role="img" aria-label="TDV Textil del Valle">
+        <div class="login-logo-stage" aria-hidden="true">
+          <svg class="login-emblem" viewBox="0 0 108 108" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="54" cy="54" r="54" fill="#ff691c"/>
+            <path fill="#f5e8d8" d="M31 29h13a2 2 0 0 1 2 2v14h16V31a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H63v16h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H64a2 2 0 0 1-2-2V63H46v14a2 2 0 0 1-2 2H31a2 2 0 0 1-2-2V64a2 2 0 0 1 2-2h14V46H31a2 2 0 0 1-2-2V31a2 2 0 0 1 2-2Z"/>
+          </svg>
+          <div class="login-wordmark-text"><strong>TDV</strong><small>Textil del Valle</small></div>
+        </div>
+      </div>
+      <div class="login-weave" aria-hidden="true">
+        <svg viewBox="0 0 620 625" preserveAspectRatio="xMaxYMin meet" focusable="false">
+          <defs>
+            <pattern id="login-dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#d4b49e" opacity=".6"/></pattern>
+            <linearGradient id="login-thread" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#f47c1d"/><stop offset="1" stop-color="#ff6808"/></linearGradient>
+            <linearGradient id="login-sand" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#b4764f"/><stop offset="1" stop-color="#d7a073"/></linearGradient>
+          </defs>
+          <path fill="url(#login-dots)" d="M109 40h511v540H109z"/>
+          <g stroke-width="31" stroke-linecap="round" fill="none">
+            <path stroke="url(#login-thread)" d="m219 196 365 365m-18-467L153 507m445-357L193 555"/>
+            <path stroke="url(#login-sand)" d="m271 151 250 250m61-383L178 422m426-202L240 584"/>
+            <path stroke="#1b1310" stroke-width="45" stroke-linecap="butt" d="m305 273 55-55m-7 197 65-65m32-55 40-40"/>
+            <path stroke="url(#login-thread)" d="M580-40 145 395m438 15 161 161M338 483 624 197"/>
+            <path stroke="url(#login-sand)" d="m455 295 190-190m-90 292 149-149"/>
+            <path stroke="#1b1310" stroke-width="43" stroke-linecap="butt" d="m315 183 35 35m114 195 41 41"/>
+            <path stroke="url(#login-sand)" d="m248 141 74 74"/>
+            <path stroke="url(#login-thread)" d="m465 413 136 136"/>
+          </g>
+        </svg>
+      </div>
+      <div class="login-brand-inner">
+        <p class="login-headline"><span class="headline-window"><span>Asistente</span></span><span class="headline-window"><span>operativo</span></span></p>
+        <p class="login-tagline">Consulta pedidos y sigue su avance en planta.</p>
+      </div>
+    </div>
+    <div class="login-side">
+      <div class="login-tools"><button type="button" class="theme-button" data-theme-toggle><svg class="icon theme-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="icon theme-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span data-theme-label>Modo oscuro</span></button></div>
+      <div class="login-card">
+        <div class="login-entry" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-enter"/></svg></div>
+        <h1 id="login-title">Inicia sesión</h1>
+        <p>Accede a las herramientas de tu perfil.</p>
+        <form id="login-form" method="post">
+          <label for="login-user">Usuario</label>
+          <div class="login-field">
+            <span class="login-field-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>
+            <input id="login-user" name="username" type="text" placeholder="Ingresa tu usuario" autocomplete="username" autocapitalize="none" maxlength="40" required>
+          </div>
+          <label for="login-password">Contraseña</label>
+          <div class="login-field">
+            <span class="login-field-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+            <input id="login-password" name="password" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" maxlength="128" required>
+            <button id="toggle-login-password" type="button" aria-label="Mostrar contraseña" aria-controls="login-password" aria-pressed="false"><svg class="icon eye-open" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><svg class="icon eye-closed" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg></button>
+          </div>
+          <button type="submit" class="primary">Iniciar sesión<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-enter"/></svg></button>
+          <p id="login-error" role="alert"></p>
+        </form>
+        <section class="demo-accounts" aria-labelledby="demo-accounts-title">
+          <h2 id="demo-accounts-title">Accesos de demostración</h2>
+          <p id="demo-accounts-status" role="status">Cargando accesos…</p>
+          <div id="demo-accounts-list" class="demo-accounts-list" hidden></div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <p id="app-loading" role="status">Cargando…</p>
+  <aside class="sidebar" hidden>
+    <div class="brand-logo"><img src="./tdv-logo.webp" width="508" height="184" alt="TDV Textil del Valle"></div>
+    <span class="sidebar-label">Operaciones</span>
+    <nav aria-label="Consultas">
+      <button class="nav-item" type="button" data-nav="procedimientos"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-document"/></svg> Procedimientos</button>
+      <button class="nav-item" type="button" data-nav="pedidos"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package"/></svg> Pedidos</button>
+      <button class="nav-item" type="button" data-nav="incidencias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg> Responsables</button>
+      <button class="nav-item" type="button" data-nav="reportes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-report"/></svg> <span data-report-label>Reportes</span></button>
+    </nav>
+    <div id="floor-nav" hidden></div>
+    <div class="side-footer"><div class="side-user"><span class="side-avatar"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span><div><strong id="side-role"></strong><small id="side-area"></small></div></div><span class="side-demo">Entorno de demostración</span></div>
+  </aside>
+  <main hidden>
+    <header class="topbar">
+      <span class="breadcrumb">Asistente operativo</span>
+      <div class="profile">
+        <span id="role"></span>
+        <button type="button" class="theme-button" data-theme-toggle><svg class="icon theme-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="icon theme-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span data-theme-label>Modo oscuro</span></button>
+        <button type="button" id="logout-button" aria-label="Cerrar sesión"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg><span>Cerrar sesión</span></button>
+      </div>
+    </header>
+
+    <p class="session-error" id="session-error" role="alert"></p>
+    <div class="content">
+      <section class="hero" aria-labelledby="title">
+        <div class="commercial-hero-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></div>
+        <div class="hero-copy">
+          <span class="tag">DATOS SIMULADOS</span>
+          <h1 id="title">Asistente operativo</h1>
+          <p id="profile-summary"></p>
+        </div>
+        <div class="weave" aria-hidden="true"></div>
+      </section>
+
+      <section id="floor-panel" class="floor-panel" hidden></section>
+      <section id="commercial" class="query-card" hidden></section>
+      <section class="workspace" aria-labelledby="query-title">
+        <div class="section-heading"><h2 id="query-title">¿Qué necesitas consultar?</h2></div>
+        <div class="modes" role="group" aria-label="Tipo de consulta">
+          <button type="button" data-mode="procedimientos"><span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-document"/></svg></span><span><strong>Procedimientos</strong><small>Instructivos de operación</small></span></button>
+          <button type="button" data-mode="pedidos"><span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package"/></svg></span><span><strong>Pedidos</strong><small>Etapa y avance por código</small></span></button>
+          <button type="button" data-mode="incidencias"><span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg></span><span><strong>Responsables</strong><small>Matriz de incidencias</small></span></button>
+          <button type="button" data-mode="reportes"><span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-report"/></svg></span><span><strong data-report-label>Reportes</strong><small>Registro e historial</small></span></button>
+        </div>
+
+        <section id="order-board" class="order-board" aria-labelledby="orders-title" hidden>
+          <div class="board-header"><div><h2 id="orders-title">Mis pedidos</h2><p>Registra solicitudes y consulta el avance de producción</p></div>
+          <button class="primary" id="new-order-button" type="button" aria-expanded="false" aria-controls="order-request" hidden><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo pedido</button></div>
+          <div id="order-metrics" class="order-metrics" role="group" aria-label="Filtrar pedidos por estado"></div>
+          <p id="order-status" class="guidance" role="status"></p>
+        </section>
+        <section class="query-card request-panel" id="order-request" aria-labelledby="request-title" hidden>
+          <div class="board-header"><h3 id="request-title">Configura tu polo</h3><button type="button" class="example" id="cancel-order">Cancelar</button></div>
+          <div class="request-layout">
+            <form id="order-request-form">
+              <div class="request-fields">
+                <label>Tipo de polo<select name="type" required></select></label>
+                <label>Talla<select name="size" required></select></label>
+                <label>Cuello<select name="neck" required></select></label>
+                <label>Color<select name="color" required></select></label>
+                <label>Cantidad<input name="quantity" type="number" min="1" max="10000" value="25" required></label>
+              </div>
+              <fieldset><legend>Acabados opcionales</legend><div id="request-finishes"></div></fieldset>
+              <button type="submit" class="primary">Enviar solicitud</button>
+              <p id="request-message" role="status"></p>
+            </form>
+            <div id="request-preview" class="request-preview"></div>
+          </div>
+        </section>
+        <div class="query-card" id="query-card">
+          <form id="query-form">
+            <label for="query" id="query-label">Describe tu consulta</label>
+            <div class="query-row">
+              <input id="query" type="text" maxlength="240" autocomplete="off" aria-describedby="query-hint" required>
+              <button type="submit" class="primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg> Consultar</button>
+            </div>
+            <p id="query-hint"></p>
+          </form>
+          <div class="examples"><span>Prueba con</span><div id="examples"></div></div>
+          <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        </div>
+        <section class="query-card order-list-panel" id="order-list-panel" aria-labelledby="order-list-title" hidden>
+          <div class="board-header"><h3 id="order-list-title">Mis pedidos registrados</h3><button type="button" class="example" id="show-order-all" hidden>Ver todos</button></div>
+          <div id="order-list"></div>
+        </section>
+        <div id="reports-card" class="query-card" hidden>
+          <p id="reports-status" role="status"></p>
+          <section id="incident-create" hidden aria-labelledby="create-title">
+            <div class="incident-create-heading"><span class="tag">NUEVO REPORTE</span><h3 id="create-title">Registrar incidencia</h3><p>Describe lo ocurrido. Supervisión revisará tu reporte y registrará la respuesta.</p></div>
+            <form id="incident-create-form" class="editor-form">
+              <label for="incident-type">Tipo de incidencia</label>
+              <select id="incident-type" name="category" required></select>
+              <label for="incident-description">Descripción</label>
+              <textarea id="incident-description" name="description" rows="3" maxlength="2000" required></textarea>
+              <label for="incident-lot">Referencia de pedido, lote o caso (opcional)</label>
+              <input id="incident-lot" name="lot" maxlength="60">
+              <button type="submit" class="primary">Guardar incidencia</button>
+            </form>
+          </section>
+          <section aria-labelledby="reports-title">
+            <h3 id="reports-title"></h3>
+            <div id="report-summary" class="report-summary"></div>
+            <div class="incident-filter"><input id="incident-search" placeholder="Buscar por código, descripción o área" aria-label="Buscar incidencias"><select id="incident-filter" aria-label="Filtrar por estado"><option>Todos</option><option>Reportada</option><option>En revisión</option><option>Cerrada</option></select></div><div id="reports-list"></div>
+          </section>
+          <div id="report-detail"></div>
+        </div>
+      </section>
+      <details class="process-sources">
+        <summary>Referencias públicas del flujo textil</summary>
+        <p>Las rutas de esta demo se inspiran en los procesos publicados por Textil del Valle.</p>
+        <ul>
+          <li><a href="https://www.textildelvalle.pe/es/procesos/" target="_blank" rel="noopener noreferrer">Procesos de Textil del Valle</a></li>
+          <li><a href="https://www.textildelvalle.pe/es/wp-content/uploads/2025/05/TDV_Reporte_2024_ESP-final_vf.pdf#page=11" target="_blank" rel="noopener noreferrer">Reporte de Sostenibilidad 2024 · Operación integrada</a></li>
+          <li><a href="https://www.textildelvalle.pe/es/wp-content/uploads/2026/05/TDV_Reporte_2025_ESP-3.pdf#page=10" target="_blank" rel="noopener noreferrer">Reporte de Sostenibilidad 2025 · Enlace indicado para el reto</a></li>
+        </ul>
+      </details>
+      <footer class="page-footer"><span>Textil del Valle · Prototipo para la hackatón</span><span>Entorno de demostración</span></footer>
+    </div>
+  </main>
+</body>
+</html>

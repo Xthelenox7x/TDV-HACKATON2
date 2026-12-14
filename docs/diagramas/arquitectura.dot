@@ -1,0 +1,18 @@
+digraph arquitectura {
+ graph [rankdir=TB,bgcolor="white",pad=.3,nodesep=.3,ranksep=.60,fontname="Arial",label="Arquitectura de TDV · Prototipo empresarial",labelloc=t,fontsize=20]
+ node [shape=box,style="rounded,filled",fillcolor="#fff8f1",color="#ad562a",fontname="Arial",fontsize=11,margin=".17,.12"]
+ edge [color="#695246",fontname="Arial",fontsize=10]
+ UI [label="Navegador web\nHTML · CSS · JavaScript"]
+ API [label="API HTTP / Worker\nSesión HMAC · permisos · validación",fillcolor="#f4d8c3"]
+ CAT [label="Catálogo y cotizaciones\nworker/catalog.mjs\nworker/commercial.mjs"]
+ FLOOR [label="Operación de planta\nworker/floor.mjs"]
+ QUERY [label="Consultas e incidencias\nworker/data.mjs\nworker/operations.mjs"]
+ BUILD [label="Construcción\nscripts/build.mjs",fillcolor="#f4f0eb"]
+ DB [shape=cylinder,label="Persistencia SQL\nD1 en Sites / SQLite local",fillcolor="#f4d8c3"]
+ MIG [label="Migraciones + datos demo\ndrizzle/ · seeds/"]
+ UI -> API [label=" JSON / HTTPS"]
+ API -> CAT;API -> FLOOR;API -> QUERY
+ CAT -> DB;FLOOR -> DB;QUERY -> DB
+ MIG -> DB [label=" esquema"]
+ BUILD -> API [style=dashed,label=" paquete"]
+}

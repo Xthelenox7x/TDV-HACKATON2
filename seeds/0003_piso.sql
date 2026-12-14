@@ -1,0 +1,7 @@
+INSERT OR IGNORE INTO operator_profiles VALUES ('operario','Operario de demostración','TDV-OP-001','Mañana','supervisor',100,'kg');
+--> statement-breakpoint
+INSERT OR IGNORE INTO technical_sheets VALUES ('FT-TIN-001','Tintorería','Ficha de control de lote',1,'{"material":"Tela de punto · dato simulado","composition":"Según orden de producción","parameters":"Consultar receta autorizada del lote y procedimiento PO-TIN-01. No usar valores genéricos.","tolerance":"Según ficha oficial vigente del lote","instructions":"Registrar identificación, cantidad y desviaciones. Reportar diferencias al supervisor.","safety":"Seguir procedimientos oficiales y bloqueo autorizado; no intervenir equipos en marcha."}','2026-12-14',1);
+--> statement-breakpoint
+INSERT OR IGNORE INTO work_assignments(id,operator,supervisor,area,product,operation,lot,machine,target,unit,priority,deadline,instructions,state_since,created_at) VALUES (1,'operario','supervisor','Tintorería','Tela de punto · demo','Control y procesamiento de lote','LOT-DEMO-01','TIN-01',100,'kg','Normal','2026-12-31','Consultar ficha FT-TIN-001 y confirmar instrucciones con Supervisión.','2026-12-14T00:00:00Z','2026-12-14T00:00:00Z');
+--> statement-breakpoint
+INSERT INTO floor_events(operator,actor,assignment_id,kind,message,created_at) VALUES ('operario','supervisor',1,'Orden','Orden OT-001 asignada (demostración)','2026-12-14T00:00:00Z');

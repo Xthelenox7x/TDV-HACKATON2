@@ -1,0 +1,17 @@
+digraph flujo {
+ graph [rankdir=TB,bgcolor="white",pad=.3,nodesep=.32,ranksep=.42,fontname="Arial",label="Flujo de pedidos y operación de planta",labelloc=t,fontsize=20]
+ node [shape=box,style="rounded,filled",fillcolor="#fff8f1",color="#ad562a",fontname="Arial",fontsize=11,margin=".17,.10"]
+ edge [color="#695246",fontname="Arial",fontsize=10]
+ A [label="Cliente · configura prendas"]
+ B [label="Planeamiento · revisa y emite cotización"]
+ C [shape=diamond,label="¿Cliente aprueba?",fillcolor="#f4d8c3"]
+ D [label="Pedido confirmado Pxxx\nFactura simulada F001-xxx"]
+ E [label="Planeamiento · libera a producción"]
+ F [label="Supervisión · asigna orden de trabajo"]
+ G [label="Operario · inicia y registra producción"]
+ H [label="Supervisión · valida calidad y avance"]
+ I [label="Planeamiento · embalaje, despacho, entrega"]
+ R [label="Rechazo / revisión",fillcolor="#f4e9e7"]
+ A -> B -> C;C -> D [label="Sí"];C -> R [label="No"];R -> B [style=dashed,label="Nueva propuesta"]
+ D -> E -> F -> G -> H -> I
+}

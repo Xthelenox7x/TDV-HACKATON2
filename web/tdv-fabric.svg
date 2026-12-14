@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+ <defs>
+  <pattern id="linen" width="6" height="6" patternUnits="userSpaceOnUse">
+   <rect width="6" height="6" fill="#e4c9ab"/>
+   <path d="M0 1h6M0 4h6" stroke="#f5e9d6" stroke-width="1.5"/>
+   <path d="M1 0v6M4 0v6" stroke="#b99c7d" stroke-width=".65" opacity=".6"/>
+  </pattern>
+  <pattern id="belt" width="112" height="112" patternUnits="userSpaceOnUse">
+   <rect width="112" height="112" fill="#e8d0b3"/>
+   <g fill="none" stroke="#a64922" stroke-linejoin="miter">
+    <path d="M56 3 109 56 56 109 3 56Z" stroke-width="11" stroke-dasharray="5 2"/>
+    <path d="M56 23 89 56 56 89 23 56Z" stroke-width="7"/>
+    <path d="M56 40 72 56 56 72 40 56Z" stroke-width="6"/>
+   </g>
+   <path d="M0 0h17L0 17ZM112 0H95l17 17ZM0 112V95l17 17ZM112 112H95l17-17Z" fill="#bc6636"/>
+  </pattern>
+  <pattern id="thread" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .6h4M.7 0v4" stroke="#fff3dc" stroke-opacity=".30" stroke-width=".6"/><path d="M0 2.7h4" stroke="#5e301b" stroke-opacity=".12" stroke-width=".55"/></pattern>
+  <linearGradient id="shade" x2="1" y2="1"><stop stop-color="#fff0dd" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#9a4525" stop-opacity=".17"/></linearGradient>
+ </defs>
+ <rect width="640" height="300" fill="url(#linen)"/>
+ <g transform="translate(335 -188) rotate(43 170 320)">
+  <rect x="0" y="0" width="240" height="750" fill="#c58b5c"/>
+  <rect x="9" width="11" height="750" fill="#a64922"/><rect x="24" width="6" height="750" fill="#f4e3c9"/>
+  <rect x="35" width="170" height="750" fill="#e8d0b3"/>
+  <rect x="64" width="112" height="750" fill="url(#belt)"/>
+  <path d="M50 0v750M190 0v750" stroke="#a64922" stroke-width="6" stroke-dasharray="5 2"/>
+  <rect x="210" width="8" height="750" fill="#a64922"/><rect x="223" width="17" height="750" fill="#a64922"/>
+  <rect width="240" height="750" fill="url(#thread)"/>
+ </g>
+ <rect width="640" height="300" fill="url(#shade)"/>
+</svg>

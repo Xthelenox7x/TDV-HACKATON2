@@ -1,0 +1,19 @@
+digraph comercial {
+ graph [rankdir=TB,bgcolor="white",pad=.3,nodesep=.26,ranksep=.48,fontname="Arial",label="Modelo de datos · Comercial",labelloc=t,fontsize=20]
+ node [shape=record,style=filled,fillcolor="#fff8f1",color="#ad562a",fontname="Arial",fontsize=10]
+ edge [fontname="Arial",fontsize=9,color="#695246"]
+ U [label="{users|username PK\lrole · area\l}"]
+ C [label="{commercial_accounts|username PK/FK\lrole\l}"]
+ R [label="{commercial_requests|id PK\lclient FK\litems / configuration JSON\lstatus · sequence · quote_at\lproduction_code · fulfillment_stage\l}"]
+ P [label="{products|id PK\lname · price_cents\l}"]
+ M [label="{catalog_models|product_id PK/FK\lcategory · silhouette\lattributes\l}"]
+ X [label="{catalog_extras|code PK\lkind · price_cents\l}"]
+ D [label="{catalog_discounts|minimum PK\lpercent\l}"]
+ S [label="{catalog_settings|id PK\lusd_rate · packaging · shipping\l}"]
+ Q [label="{quote_documents|id PK\lrequest_id FK · revision\lsnapshot JSON\l}"]
+ A [label="{commercial_attachments|id PK\lrequest_id FK\lmime · data\l}"]
+ E [label="{commercial_events|id PK\lrequest_id FK · actor\lnote · created_at\l}"]
+ W [label="{work_assignments|id PK\lcommercial_id FK\l}"]
+ U -> C [label="1:1"]; U -> R [label="1:N"];R -> Q [label="1:N"];R -> A [label="1:N"];R -> E [label="1:N"];R -> W [label="1:N"];
+ P -> M [label="1:1"];P -> R [style=dashed,label="snapshot"];X -> R [style=dashed];D -> R [style=dashed];S -> R [style=dashed]
+}

@@ -1,0 +1,11 @@
+ENTREGA HACKATÓN UAI · TEXTIL DEL VALLE
+Fecha: 14/12/2026 (Perú)
+Categoría: Web Developer
+Repositorio remoto: https://git.chatgpt-team.site/a18e39c9-e12e-4277-a9e3-4abf0ada8f52/appgprj_6b2046f67a9c8191bd6185ff240f17bf.git
+Rama: main
+Commit entregado y publicado: 79a7a9b9e6099f2fe8978b17baa25c82e55c8d19
+Verificación: commit subido y recuperado desde una segunda descarga independiente del remoto.
+Sitio: https://tdv-portal-clientes.dynamicinn10.chatgpt.site
+Instrucciones: abrir README.md, verificar Node.js 24+, ejecutar npm test y npm run dev.
+Acceso del jurado: pendiente de verificar con las cuentas específicas que informe la organización. El ZIP permite revisión y ejecución local sin acceso al repositorio privado.
+Los datos y documentos fiscales son de demostración.
